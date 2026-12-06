@@ -1,0 +1,6 @@
+{
+  "name": "Property Tax Management System (PTMS)",
+  "description": "Citizen-facing municipal portal for managing property details, tax assessments, pending dues, demo payments, and digital receipts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

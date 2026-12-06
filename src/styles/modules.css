@@ -1,0 +1,986 @@
+/* =========================================================
+   Shared Status Indicators (Icon + Text, No Candy Pills)
+   ========================================================= */
+.ptms-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ptms-status--paid {
+  color: var(--color-success);
+}
+
+.ptms-status--partial {
+  color: var(--color-warning);
+}
+
+.ptms-status--pending {
+  color: var(--color-danger);
+}
+
+.ptms-status--neutral {
+  color: var(--color-text-muted);
+}
+
+/* =========================================================
+   Shared Data Table
+   ========================================================= */
+.ptms-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.ptms-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13.75px;
+}
+
+.ptms-table th {
+  padding: 11px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.ptms-table td {
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  vertical-align: middle;
+}
+
+.ptms-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.ptms-table tbody tr {
+  transition: background-color var(--transition-fast);
+}
+
+.ptms-table tbody tr:hover {
+  background-color: var(--color-bg-subtle);
+}
+
+.ptms-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ptms-table__primary {
+  font-weight: 600;
+  color: var(--color-navy-900);
+}
+
+.ptms-table__sub {
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--color-text-muted);
+}
+
+.ptms-table__actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.ptms-table__num-bold {
+  font-weight: 700;
+}
+
+/* =========================================================
+   Dashboard Page
+   ========================================================= */
+.ptms-dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.ptms-dashboard-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.ptms-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.ptms-card-head .ptms-section-title {
+  margin-bottom: 2px;
+}
+
+.ptms-card-head__sub {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+/* Last Payment Summary */
+.ptms-payment-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.ptms-payment-highlight {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-teal-50);
+  border: 1px solid #99f6e4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.ptms-payment-highlight__amount {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-navy-900);
+  font-variant-numeric: tabular-nums;
+}
+
+.ptms-payment-highlight__label {
+  font-size: 12.5px;
+  color: var(--color-teal-700);
+  font-weight: 500;
+}
+
+/* Recent Activity List */
+.ptms-activity-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ptms-activity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ptms-activity-item:first-child {
+  padding-top: 2px;
+}
+
+.ptms-activity-item:last-child {
+  padding-bottom: 2px;
+  border-bottom: 0;
+}
+
+.ptms-activity-item__icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-navy-50);
+  color: var(--color-navy-800);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.ptms-activity-item__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.ptms-activity-item__title {
+  font-size: 13.75px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.ptms-activity-item__detail {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.ptms-activity-item__meta {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+/* Tax Payment Reminders (Hairline List, No Nested Cards) */
+.ptms-reminder-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ptms-reminder-item {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ptms-reminder-item:first-child {
+  padding-top: 2px;
+}
+
+.ptms-reminder-item:last-child {
+  padding-bottom: 2px;
+  border-bottom: 0;
+}
+
+.ptms-reminder-item__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ptms-reminder-item__title {
+  font-size: 13.75px;
+  font-weight: 600;
+  color: var(--color-navy-900);
+}
+
+.ptms-reminder-item__desc {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.ptms-reminder-item__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+/* =========================================================
+   My Properties Page
+   ========================================================= */
+.ptms-toolbar {
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.ptms-search-box {
+  position: relative;
+  flex: 1 1 280px;
+  max-width: 420px;
+}
+
+.ptms-search-box__icon {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.ptms-search-box__input {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 14px 8px 38px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font-size: 14px;
+}
+
+.ptms-search-box__input:focus {
+  outline: none;
+  border-color: var(--color-teal-600);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
+}
+
+.ptms-toolbar__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.ptms-segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background-color: var(--color-bg-muted);
+  border-radius: var(--radius-md);
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.ptms-segmented__btn {
+  border: 0;
+  background: transparent;
+  padding: 7px 13px;
+  min-height: 34px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.ptms-segmented__btn:hover {
+  color: var(--color-text-primary);
+}
+
+.ptms-segmented__btn--active {
+  background-color: var(--color-bg-surface);
+  color: var(--color-navy-900);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(15, 39, 68, 0.08);
+}
+
+.ptms-filter-select {
+  min-height: 40px;
+  padding: 7px 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font-size: 13.5px;
+}
+
+.ptms-property-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ptms-property-card {
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  transition: border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.ptms-property-card:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+.ptms-property-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ptms-property-card__pid {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-teal-700);
+  margin-bottom: 4px;
+}
+
+.ptms-property-card__title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-navy-900);
+}
+
+.ptms-property-card__meta {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.ptms-property-card__address {
+  margin-top: 10px;
+  font-size: 13.5px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.ptms-property-card__metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ptms-property-card__metric-label {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.ptms-property-card__metric-value {
+  margin-top: 3px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-navy-900);
+  font-variant-numeric: tabular-nums;
+}
+
+.ptms-property-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.ptms-empty-card {
+  text-align: center;
+  padding: 48px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.ptms-empty-card .ptms-section-desc {
+  margin-bottom: 6px;
+  max-width: 46ch;
+}
+
+/* =========================================================
+   Property Details & Tax Assessment Pages
+   ========================================================= */
+.ptms-detail-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.ptms-detail-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ptms-kv-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ptms-ledger-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ptms-ledger-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 13.75px;
+}
+
+.ptms-ledger-row:last-child {
+  border-bottom: 0;
+}
+
+.ptms-ledger-row__label {
+  color: var(--color-text-secondary);
+}
+
+.ptms-ledger-row__hint {
+  display: block;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+.ptms-ledger-row__value {
+  font-weight: 600;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ptms-ledger-row--deduction .ptms-ledger-row__value {
+  color: var(--color-success);
+}
+
+.ptms-ledger-row--total {
+  margin-top: 6px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-navy-50);
+  border-bottom: 0;
+}
+
+.ptms-ledger-row--total .ptms-ledger-row__label {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-navy-900);
+}
+
+.ptms-ledger-row--total .ptms-ledger-row__value {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-navy-900);
+}
+
+.ptms-assessment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ptms-form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ptms-form-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ptms-card--spaced {
+  margin-bottom: 20px;
+}
+
+.ptms-empty-inline {
+  padding: 28px 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.ptms-empty-inline__title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-navy-900);
+}
+
+.ptms-empty-inline__desc {
+  font-size: 13.5px;
+  color: var(--color-text-secondary);
+  max-width: 44ch;
+  margin-bottom: 4px;
+}
+
+.ptms-rebate-box {
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-teal-50);
+  border: 1px solid #99f6e4;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.ptms-rebate-box input {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-teal-600);
+}
+
+.ptms-rebate-box__title {
+  font-size: 13.75px;
+  font-weight: 600;
+  color: var(--color-navy-900);
+}
+
+.ptms-rebate-box__desc {
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--color-text-secondary);
+}
+
+.ptms-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* =========================================================
+   Responsive Adjustments
+   ========================================================= */
+@media (max-width: 1180px) {
+  .ptms-property-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ptms-dashboard-grid,
+  .ptms-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ptms-form-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .ptms-property-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ptms-kv-grid-3,
+  .ptms-payment-summary,
+  .ptms-form-grid-2,
+  .ptms-form-grid-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   Notifications Page
+   ========================================================= */
+.ptms-notif-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ptms-notif-card {
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  transition: border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.ptms-notif-card:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.ptms-notif-card--unread {
+  background-color: #f8fcfc;
+  border-color: #99f6e4;
+}
+
+.ptms-notif-card--unread:hover {
+  border-color: var(--color-teal-600);
+}
+
+.ptms-notif-card__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ptms-notif-card__icon--info {
+  background-color: var(--color-info-bg);
+  color: var(--color-info);
+}
+
+.ptms-notif-card__icon--warning {
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.ptms-notif-card__icon--success {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.ptms-notif-card__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.ptms-notif-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.ptms-notif-card__title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-navy-900);
+  margin-bottom: 4px;
+}
+
+.ptms-notif-card__desc {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.ptms-notif-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* =========================================================
+   User Profile Page
+   ========================================================= */
+.ptms-profile-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.ptms-profile-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ptms-profile-banner__avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-navy-900);
+  color: var(--color-text-inverse);
+  font-size: 19px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ptms-profile-banner__name {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-navy-900);
+  margin-bottom: 4px;
+}
+
+.ptms-profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+@media (max-width: 1024px) {
+  .ptms-profile-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .ptms-notif-card {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+/* =========================================================
+   Digital Receipt Page
+   ========================================================= */
+.ptms-receipt-selector__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-navy-900);
+}
+
+.ptms-receipt-sheet {
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 28px;
+}
+
+.ptms-receipt-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 2px solid var(--color-navy-900);
+  margin-bottom: 22px;
+}
+
+.ptms-receipt-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ptms-receipt-emblem {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-navy-900);
+  color: var(--color-text-inverse);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ptms-receipt-title {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--color-navy-900);
+  margin-bottom: 2px;
+}
+
+.ptms-receipt-sub {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.ptms-receipt-ref-box {
+  text-align: right;
+}
+
+.ptms-receipt-ref-label {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.ptms-receipt-ref-value {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-navy-900);
+  margin-top: 2px;
+}
+
+.ptms-receipt-status {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-success);
+}
+
+.ptms-receipt-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+  margin-bottom: 18px;
+}
+
+.ptms-receipt-address {
+  margin-bottom: 22px;
+}
+
+.ptms-receipt-footer {
+  margin-top: 24px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 640px) {
+  .ptms-receipt-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ptms-receipt-ref-box {
+    text-align: left;
+  }
+}
+
+@media print {
+  .ptms-sidebar,
+  .ptms-navbar,
+  .ptms-shell__footer,
+  .ptms-no-print {
+    display: none !important;
+  }
+
+  .ptms-shell__main {
+    margin-left: 0 !important;
+  }
+
+  .ptms-shell__content {
+    padding: 0 !important;
+  }
+
+  .ptms-receipt-sheet {
+    box-shadow: none;
+    border-color: #cbd5e1;
+  }
+}
